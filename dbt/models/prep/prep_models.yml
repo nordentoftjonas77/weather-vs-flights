@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: prep_weather_daily
+    description: "Daily weather per airport with date features (day, month, year, week, weekday) and season."
+
+  - name: prep_weather_hourly
+    description: "Hourly weather per airport with date, time, weekday and part of the day (night, day, evening)."
+
+  - name: prep_airports
+    description: "Airports with region information, columns reordered (region after country)."
+
+  - name: prep_flights
+    description: "Flights of one month with times cast to TIME, delays as INTERVAL and distance in km."
