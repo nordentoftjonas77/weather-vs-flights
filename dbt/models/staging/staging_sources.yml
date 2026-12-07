@@ -4,12 +4,15 @@ sources:
   - name: weather_data
     schema: distant_thunders
     tables:
-      - name: weather_daily_raw
       - name: weather_hourly_raw
 
   - name: flights_data
-    schema: public
+    schema: distant_thunders
     tables:
       - name: flights
       - name: airports
+
+  - name: public_data
+    schema: public
+    tables:
       - name: regions
