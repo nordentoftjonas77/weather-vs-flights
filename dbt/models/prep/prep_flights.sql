@@ -17,13 +17,14 @@ flights_cleaned AS (
         , flight_number
         , origin
         , dest
-        , air_time
-        , (air_time * '1 minute'::INTERVAL) AS air_time_interval
-        , actual_elapsed_time
-        , (actual_elapsed_time * '1 minute'::INTERVAL) AS actual_elapsed_time_interval
         , (distance / 0.621371)::NUMERIC(6,2) AS distance_km
         , cancelled
+        , cancellation_code
         , diverted
+        , carrier_delay
+        , weather_delay
+        , nas_delay
+        , late_aircraft_delay
     FROM flights
 )
 SELECT * FROM flights_cleaned
