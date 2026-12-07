@@ -1,0 +1,11 @@
+,value
+"Flights analysed (departures, 5 airports)","67,198"
+Cancellation rate: normal,0.7 %
+Cancellation rate: storm,25.0 %
+Storm vs normal,36x
+Cancelled departures during storm,"3,201"
+Avg departure delay normal / storm (min),13 / 62
+Hardest-hit airport (storm),BUF: 59 %
+PHX (control) normal / storm,0.5 % / 15.7 %
+Storm cancellations coded as weather,58 %
+Chi-square p-value (storm airports),0.0e+00
