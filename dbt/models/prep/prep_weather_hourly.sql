@@ -2,6 +2,17 @@ WITH hourly_data AS (
     SELECT * 
     FROM {{ref('staging_weather_hourly')}}
 ),
+airports AS (
+    SELECT faa, tz
+    FROM {{ref('prep_airports')}}
+),
+add_local_time AS (
+    SELECT h.*
+        , h.timestamp + a.tz::FLOAT * INTERVAL '1 hour' AS local_timestamp  -- UTC + airport offset = local time
+    FROM hourly_data h
+    LEFT JOIN airports a
+        ON h.airport_code = a.faa
+),
 add_features AS (
     SELECT *
         , timestamp::DATE AS date                     -- only date (year-month-day) as DATE
@@ -13,7 +24,9 @@ add_features AS (
         , DATE_PART('month', timestamp) AS date_month
         , DATE_PART('year', timestamp) AS date_year
         , DATE_PART('week', timestamp) AS cw
-    FROM hourly_data
+        , local_timestamp::DATE AS local_date               -- local date, to join with flight_date
+        , TO_CHAR(local_timestamp, 'HH24:MI') AS local_hour -- local hour as TEXT
+    FROM add_local_time
 ),
 add_more_features AS (
     SELECT *
